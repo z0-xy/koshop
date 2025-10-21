@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}KoreaShop{% endblock %}</title>
+  <link href="{% static 'css/base.css' %}" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #f4f4f9;
+      color: #333;
+    }
+
+    #header {
+      background-color: #222;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    #header .logo {
+      font-size: 1.8em;
+      font-weight: bold;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    #header .cart a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    #header .cart a:hover {
+      color: #ffd700;
+    }
+
+    #content {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      background-color: #222;
+      color: #fff;
+      font-size: 0.9em;
+    }
+
+    button, input[type="submit"] {
+      background-color: #008CBA;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    button:hover, input[type="submit"]:hover {
+      background-color: #005f73;
+    }
+
+    a {
+      text-decoration: none;
+      color: #008CBA;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div id="header">
+    <a href="/" class="logo">KoreaShop</a>
+    <div class="cart">
+      {% with total_items=cart|length %}
+        {% if total_items > 0 %}
+          <a href="{% url 'cart:cart_detail' %}">
+            Cart: {{ total_items }} item{% if total_items > 1 %}s{% endif %} — ${{ cart.get_total_price }}
+          </a>
+        {% else %}
+          Cart is empty
+        {% endif %}
+      {% endwith %}
+    </div>
+  </div>
+
+  <div id="content">
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer>
+    &copy; {{ now.year }} KoreaShop. All rights reserved.
+  </footer>
+</body>
+</html>
+

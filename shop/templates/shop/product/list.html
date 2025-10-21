@@ -1,0 +1,40 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% block title %}{% if category %}{{ category.name }}{% else %}Products{% endif %}{% endblock %}
+
+{% block content %}
+<div style="display: flex; gap: 40px; flex-wrap: wrap;">
+  <!-- Sidebar -->
+  <div id="sidebar" style="min-width: 200px; flex-shrink: 0; border-right: 1px solid #ddd; padding-right: 20px;">
+    <h3 style="margin-bottom: 10px;">Categories</h3>
+    <ul style="list-style: none; padding: 0;">
+      <li style="margin-bottom: 5px;"><a href="{% url 'shop:product_list' %}" style="text-decoration: none; color: #008CBA;">All</a></li>
+      {% for c in categories %}
+      <li style="margin-bottom: 5px;"><a href="{{ c.get_absolute_url }}" style="text-decoration: none; color: #008CBA;">{{ c.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Main products area -->
+  <div id="main" style="flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+    <h1 style="grid-column: 1 / -1; margin-bottom: 20px;">{% if category %}{{ category.name }}{% else %}All Products{% endif %}</h1>
+    {% for product in products %}
+    <div class="item" style="border: 1px solid #ddd; border-radius: 10px; padding: 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+      <a href="{{ product.get_absolute_url }}">
+        <img src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'imgs/no_image.png' %}{% endif %}" 
+             alt="{{ product.name }}" style="max-width: 100%; border-radius: 8px;">
+      </a>
+      <h2 style="font-size: 1.2em; margin: 10px 0;"><a href="{{ product.get_absolute_url }}" style="text-decoration: none; color: #333;">{{ product.name }}</a></h2>
+      <div style="font-weight: bold; color: #008CBA;">${{ product.price }}</div>
+      <form action="{% url 'cart:cart_add' product.id %}" method="post" style="margin-top: 10px;">
+        {% csrf_token %}
+        <input type="hidden" name="quantity" value="1">
+        <input type="hidden" name="update" value="False">
+        <input type="submit" value="Add to cart" style="padding: 5px 10px; border-radius: 5px; background-color: #008CBA; color: white; border: none; cursor: pointer;">
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+

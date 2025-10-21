@@ -1,0 +1,24 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="product-detail" style="display: flex; gap: 40px; flex-wrap: wrap; align-items: flex-start;">
+  <div class="product-image">
+    <img src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'imgs/no_image.png' %}{% endif %}" 
+         alt="{{ product.name }}" 
+         style="max-width: 300px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+  </div>
+  <div class="product-info" style="flex: 1;">
+    <h1 style="font-size: 2em; margin-bottom: 10px;">{{ product.name }}</h1>
+    <p class="price" style="font-size: 1.5em; color: #008CBA; font-weight: bold;">${{ product.price }}</p>
+    <p style="margin: 20px 0; line-height: 1.6;">{{ product.description }}</p>
+    <form action="{% url 'cart:cart_add' product.id %}" method="post" style="display: flex; gap: 10px; align-items: center;">
+      {% csrf_token %}
+      <input type="number" name="quantity" value="1" min="1" max="20" style="width: 60px; padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+      <input type="hidden" name="update" value="False">
+      <input type="submit" value="Add to cart" style="padding: 10px 20px; border-radius: 5px; background-color: #008CBA; color: white; border: none; cursor: pointer;">
+    </form>
+  </div>
+</div>
+{% endblock %}
+

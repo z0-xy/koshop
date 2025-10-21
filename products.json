@@ -1,0 +1,268 @@
+[
+  {
+    "model": "shop.category",
+    "pk": 1,
+    "fields": { "name": "Корейская косметика", "slug": "korean-cosmetics" }
+  },
+  {
+    "model": "shop.category",
+    "pk": 2,
+    "fields": { "name": "Корейская еда", "slug": "korean-food" }
+  },
+  {
+    "model": "shop.category",
+    "pk": 3,
+    "fields": { "name": "Аксессуары и стиль", "slug": "accessories-style" }
+  },
+  {
+    "model": "shop.category",
+    "pk": 4,
+    "fields": { "name": "Электроника", "slug": "electronics" }
+  },
+  {
+    "model": "shop.category",
+    "pk": 5,
+    "fields": { "name": "Мода", "slug": "fashion" }
+  },
+
+  {
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "name": "Тонер Innisfree Green Tea Balancing Skin",
+      "slug": "innisfree-green-tea-balancing-skin",
+      "price": "1250.00",
+      "stock": 40,
+      "available": true,
+      "description": "Увлажняющий тонер с экстрактом зелёного чая из Чеджу.",
+      "image": "products/innisfree_green_tea_toner.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+      "category": 1,
+      "name": "Крем COSRX Advanced Snail 92",
+      "slug": "cosrx-advanced-snail-92",
+      "price": "1850.00",
+      "stock": 25,
+      "available": true,
+      "description": "Крем с муцином улитки 92% для восстановления и увлажнения кожи.",
+      "image": "products/cosrx_snail_cream.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 3,
+    "fields": {
+      "category": 1,
+      "name": "Маска Mediheal N.M.F Aquaring",
+      "slug": "mediheal-nmf-aquaring-mask",
+      "price": "180.00",
+      "stock": 100,
+      "available": true,
+      "description": "Тканевая маска с гиалуроновой кислотой для глубокого увлажнения.",
+      "image": "products/mediheal_mask.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 4,
+    "fields": {
+      "category": 2,
+      "name": "Рамен Samyang Hot Chicken Carbonara",
+      "slug": "samyang-carbonara-ramen",
+      "price": "220.00",
+      "stock": 60,
+      "available": true,
+      "description": "Острая лапша Samyang с карбонара соусом. Популярный вкус из Кореи.",
+      "image": "products/samyang_carbonara.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 5,
+    "fields": {
+      "category": 2,
+      "name": "Кимчи Chongga 500 г",
+      "slug": "chongga-kimchi-500g",
+      "price": "390.00",
+      "stock": 30,
+      "available": true,
+      "description": "Традиционное кимчи из пекинской капусты, ферментированное по корейскому рецепту.",
+      "image": "products/chongga_kimchi.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 6,
+    "fields": {
+      "category": 2,
+      "name": "Сладкий батончик Choco Pie Lotte",
+      "slug": "lotte-choco-pie",
+      "price": "350.00",
+      "stock": 80,
+      "available": true,
+      "description": "Классический корейский десерт с зефиром и шоколадом.",
+      "image": "products/lotte_choco_pie.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 7,
+    "fields": {
+      "category": 3,
+      "name": "Маска для сна BT21 Koya",
+      "slug": "bt21-koya-sleep-mask",
+      "price": "890.00",
+      "stock": 20,
+      "available": true,
+      "description": "Мягкая маска для сна с персонажем Koya из серии BT21.",
+      "image": "products/bt21_koya_mask.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 8,
+    "fields": {
+      "category": 3,
+      "name": "Брелок BT21 TATA",
+      "slug": "bt21-tata-keychain",
+      "price": "490.00",
+      "stock": 50,
+      "available": true,
+      "description": "Силиконовый брелок с персонажем TATA, отличный подарок фанатам BTS.",
+      "image": "products/bt21_tata_keychain.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 9,
+    "fields": {
+      "category": 3,
+      "name": "Сумка-мешок Line Friends Brown",
+      "slug": "line-friends-brown-bag",
+      "price": "1590.00",
+      "stock": 15,
+      "available": true,
+      "description": "Сумка с принтом Line Friends — стильный аксессуар в корейском стиле.",
+      "image": "products/linefriends_brown_bag.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 10,
+    "fields": {
+      "category": 4,
+      "name": "Наушники Samsung Galaxy Buds2 Pro",
+      "slug": "galaxy-buds2-pro",
+      "price": "13990.00",
+      "stock": 15,
+      "available": true,
+      "description": "Беспроводные наушники с активным шумоподавлением и чистым звучанием.",
+      "image": "products/galaxy_buds2_pro.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 11,
+    "fields": {
+      "category": 4,
+      "name": "Смартфон Samsung Galaxy Z Flip5",
+      "slug": "galaxy-z-flip5",
+      "price": "89990.00",
+      "stock": 5,
+      "available": true,
+      "description": "Складной смартфон с уникальным дизайном и мощной камерой.",
+      "image": "products/galaxy_z_flip5.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 12,
+    "fields": {
+      "category": 4,
+      "name": "Умные часы Samsung Galaxy Watch6",
+      "slug": "galaxy-watch6",
+      "price": "29990.00",
+      "stock": 8,
+      "available": true,
+      "description": "Современные смарт-часы с мониторингом здоровья и спортивных активностей.",
+      "image": "products/galaxy_watch6.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 13,
+    "fields": {
+      "category": 5,
+      "name": "Худи Seoul Streetwear Oversize",
+      "slug": "seoul-streetwear-hoodie",
+      "price": "3590.00",
+      "stock": 10,
+      "available": true,
+      "description": "Удобное оверсайз-худи в стиле уличной моды Сеула.",
+      "image": "products/seoul_hoodie.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 14,
+    "fields": {
+      "category": 5,
+      "name": "Сумка-мессенджер StyleNanda",
+      "slug": "stylenanda-messenger-bag",
+      "price": "2890.00",
+      "stock": 12,
+      "available": true,
+      "description": "Минималистичная сумка от бренда StyleNanda — стиль и комфорт.",
+      "image": "products/stylenanda_bag.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 15,
+    "fields": {
+      "category": 5,
+      "name": "Кепка Seoul City Black",
+      "slug": "seoul-city-cap",
+      "price": "1290.00",
+      "stock": 18,
+      "available": true,
+      "description": "Базовая кепка в стиле K-Fashion с вышивкой 'Seoul City'.",
+      "image": "products/seoul_city_cap.jpg",
+      "created": "2025-10-20T12:00:00Z",
+      "updated": "2025-10-20T12:00:00Z"
+    }
+  }
+]
